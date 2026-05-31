@@ -2,12 +2,21 @@ package app;
 
 public class Main {
     public static void main(String[] args) {
-        FileHandler handler = new FileHandler();
-        String newFileName = "myfile.txt";
-        String content = "Super information.";
+        try {
+            FileHandler handler = new FileHandler();
+            String filePath = "files/myfile.txt";
+            String content = "Super information.";
 
-        System.out.println(handler.createFile(newFileName));
-        System.out.println(handler.writeToFile(newFileName, content));
-        System.out.println("CONTENT: " + handler.readFromFile(newFileName));
+            handler.createFile(filePath);
+            System.out.println("File created successfully: " + filePath);
+
+            handler.writeToFile(filePath, content);
+            System.out.println("Content written successfully");
+
+            String readContent = handler.readFromFile(filePath);
+            System.out.println("CONTENT: " + readContent);
+        } catch (FileProcessingException e) {
+            System.out.println("File processing failed: " + e.getMessage());
+        }
     }
 }

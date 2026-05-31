@@ -6,35 +6,36 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class FileHandler {
-    private static final String BASE_PATH = "files/";
 
-    public String createFile(String strPath) {
-        Path newFile;
+    public void createFile(String path) {
         try {
-            newFile = Files.createFile(Path.of(BASE_PATH + strPath));
+            Path filePath = Path.of(path);
+            Files.createDirectories(filePath.getParent());
+            Files.createFile(filePath);
         } catch (FileAlreadyExistsException e) {
-            return "File already exists!";
+            System.out.println("Error creating file by path: " + path);
+            throw new FileProcessingException("Error creating file by path: " + path, e);
         } catch (IOException e) {
-            return "Something wrong " + e.getMessage();
+            System.out.println("Error creating file by path: " + path);
+            throw new FileProcessingException("Error creating file by path: " + path, e);
         }
-        return "Created " + newFile;
     }
 
-    public String writeToFile(String strPath, String content) {
-        Path path = Path.of(BASE_PATH + strPath);
+    public void writeToFile(String path, String content) {
         try {
-            Files.writeString(path, content);
+            Files.writeString(Path.of(path), content);
         } catch (IOException e) {
-            return "Something wrong " + e.getMessage();
+            System.out.println("Error writing to file by path: " + path);
+            throw new FileProcessingException("Error writing to file by path: " + path, e);
         }
-        return "Recorded in " + path;
     }
 
-    public String readFromFile(String strPath) {
+    public String readFromFile(String path) {
         try {
-            return Files.readString(Path.of(BASE_PATH + strPath));
+            return Files.readString(Path.of(path));
         } catch (IOException e) {
-            return "Something wrong " + e.getMessage();
+            System.out.println("Error reading from file by path: " + path);
+            throw new FileProcessingException("Error reading from file by path: " + path, e);
         }
     }
 }
